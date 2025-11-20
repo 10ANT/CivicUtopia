@@ -1,354 +1,90 @@
 <!-- Start Sidebar -->
 <aside id="app-menu"
-    class="hs-overlay fixed inset-y-0 start-0 z-60 hidden w-sidenav min-w-sidenav bg-primary-900 overflow-y-auto -translate-x-full transform transition-all duration-200 hs-overlay-open:translate-x-0 lg:bottom-0 lg:end-auto lg:z-30 lg:block lg:translate-x-0 rtl:translate-x-full rtl:hs-overlay-open:translate-x-0 rtl:lg:translate-x-0 print:hidden [--body-scroll:true] [--overlay-backdrop:true] lg:[--overlay-backdrop:false]">
+    class="hs-overlay fixed inset-y-0 start-0 z-[60] hidden w-64 bg-slate-900 dark:bg-slate-950 overflow-y-auto transform -translate-x-full transition-all duration-300 
+    lg:translate-x-0 lg:block lg:static lg:z-auto flex-shrink-0 border-r border-slate-800">
 
     <div class="flex flex-col h-full">
-        <!-- Sidenav Logo -->
-        <div class="sticky top-0 flex h-topbar items-center justify-between px-6">
-            <a href="/">
-                        <!--
-                             <img src="/images/logo-light.png" alt="logo" class="flex h-8">
-                     -->
-
-               
+        <!-- Logo Area -->
+        <div class="flex h-16 items-center justify-center px-6 border-b border-slate-800 bg-slate-900 dark:bg-slate-950 sticky top-0 z-10">
+            <a href="{{ route('feed') }}" class="flex items-center gap-2 font-bold text-white text-xl tracking-wider">
+                <i class="ri-government-fill text-blue-500"></i>
+                <span>CIVIC<span class="text-blue-500">UTOPIA</span></span>
             </a>
         </div>
 
-        <div class="p-4 h-[calc(100%-theme('spacing.topbar'))] flex-grow" data-simplebar>
-            <!-- Menu -->
-            <ul class="admin-menu hs-accordion-group flex w-full flex-col gap-1">
-                <li class="px-3 py-2 text-sm font-medium text-default-400">Menu</li>
+        <!-- Menu Items -->
+        <div class="p-4 flex-grow no-scrollbar overflow-y-auto">
+            <ul class="flex w-full flex-col gap-1.5">
+                
+                <li class="px-3 py-2 text-xs font-bold text-gray-500 uppercase tracking-wider mt-2">Platform</li>
 
                 <li class="menu-item">
-                    <a class="group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                        href="/">
-                        <i class="i-ph-gauge-duotone text-2xl"></i>
-                        <span>Ecommerce</span>
-                    </a>
-                </li>
-
-                <li class="px-3 py-2 text-sm font-medium text-default-400">Apps</li>
-
-                <li class="menu-item">
-                    <a class="group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                        href="{{ route('second', ['apps', 'calendar']) }}">
-                        <i class="i-ph-calendar-duotone text-2xl"></i>
-                        Calendar
+                    <a class="group flex items-center gap-x-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-300 transition-all hover:bg-blue-600 hover:text-white {{ request()->routeIs('feed') ? 'bg-blue-600 text-white' : '' }}"
+                        href="{{ route('feed') }}">
+                        <i class="ri-discuss-line text-lg"></i>
+                        Town Square
                     </a>
                 </li>
 
                 <li class="menu-item">
-                    <a class="group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                        href="{{ route('second', ['apps', 'gallery'])}}">
-                        <i class="i-ph-image-duotone text-2xl"></i>
-                        Images Gallery
+                    <a class="group flex items-center gap-x-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-300 transition-all hover:bg-white/10 hover:text-white"
+                        href="{{ route('feed', ['archive' => 1]) }}">
+                        <i class="ri-archive-line text-lg"></i>
+                        Archives
                     </a>
                 </li>
+
+                <li class="px-3 py-2 text-xs font-bold text-gray-500 uppercase tracking-wider mt-4">Personal</li>
 
                 <li class="menu-item">
-                    <a class="group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                        href="{{ route('second', ['apps', 'plans'])}}">
-                        <i class="i-ph-money-wavy-duotone text-2xl"></i>
-                        Pricing Plans
+                    <a class="group flex items-center gap-x-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-300 transition-all hover:bg-white/10 hover:text-white"
+                        href="{{ route('profile.edit') }}">
+                        <i class="ri-user-settings-line text-lg"></i>
+                        My Profile
                     </a>
                 </li>
 
+                @if(auth()->user() && auth()->user()->email === 'tnt528722@gmail.com')
+                <li class="px-3 py-2 text-xs font-bold text-gray-500 uppercase tracking-wider mt-4">Admin</li>
                 <li class="menu-item">
-                    <a class="group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                        href="{{ route('second', ['apps', 'contacts'])}}">
-                        <i class="i-ph-user-circle-duotone text-2xl"></i>
-                        Contacts
+                    <a class="group flex items-center gap-x-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-300 transition-all hover:bg-red-600 hover:text-white {{ request()->routeIs('admin.dashboard') ? 'bg-red-600 text-white' : '' }}"
+                        href="{{ route('admin.dashboard') }}">
+                        <i class="ri-shield-keyhole-line text-lg"></i>
+                        Control Panel
                     </a>
                 </li>
+                @endif
 
-                <li class="px-3 py-2 text-sm font-medium text-default-400">Pages</li>
-
-                <li class="menu-item">
-                    <a href="{{ route('any','starter-page')}}"
-                        class="group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                        <i class="i-ph-clipboard-text-duotone text-2xl"></i>
-                        <span class="menu-text"> Starter Pages </span>
-                    </a>
-                </li>
-
-                <li class="px-3 py-2 text-sm font-medium text-default-400">Elements</li>
-
-                <li class="menu-item hs-accordion">
-                    <a href="javascript:void(0)"
-                        class="hs-accordion-toggle group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5 hs-accordion-active:bg-default-100/5 hs-accordion-active:text-default-100">
-                        <i class="i-ph-layout-duotone text-2xl"></i>
-                        <span class="menu-text"> Components </span>
-                        <span class="menu-arrow"></span>
-                    </a>
-
-                    <div class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300">
-                        <ul class="mt-1 space-y-1">
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'accordion'])}}">
-                                    <i class="menu-dot"></i>
-                                    Accordion
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'alerts'])}}">
-                                    <i class="menu-dot"></i>
-                                    Alert
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'avatars'])}}">
-                                    <i class="menu-dot"></i>
-                                    Avatars
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'buttons'])}}">
-                                    <i class="menu-dot"></i>
-                                    Buttons
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'badges'])}}">
-                                    <i class="menu-dot"></i>
-                                    Badges
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'breadcrumbs'])}}">
-                                    <i class="menu-dot"></i>
-                                    Breadcrumbs
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'cards'])}}">
-                                    <i class="menu-dot"></i>
-                                    Cards
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'collapse'])}}">
-                                    <i class="menu-dot"></i>
-                                    Collapse
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'dropdowns'])}}">
-                                    <i class="menu-dot"></i>
-                                    Dropdowns
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'progress'])}}">
-                                    <i class="menu-dot"></i>
-                                    Progress
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'spinners'])}}">
-                                    <i class="menu-dot"></i>
-                                    Spinners
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'skeleton'])}}">
-                                    <i class="menu-dot"></i>
-                                    Skeleton
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'ratio'])}}">
-                                    <i class="menu-dot"></i>
-                                    Ratio
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'modals'])}}">
-                                    <i class="menu-dot"></i>
-                                    Modals
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'offcanvas'])}}">
-                                    <i class="menu-dot"></i>
-                                    Offcanvas
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'popovers'])}}">
-                                    <i class="menu-dot"></i>
-                                    Popovers
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'tooltips'])}}">
-                                    <i class="menu-dot"></i>
-                                    Tooltips
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5"
-                                    href="{{ route('second', ['ui', 'typography'])}}">
-                                    <i class="menu-dot"></i>
-                                    Typography
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
-                <li class="menu-item hs-accordion">
-                    <a href="javascript:void(0)"
-                        class="hs-accordion-toggle group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5 hs-accordion-active:bg-default-100/5 hs-accordion-active:text-default-100">
-                        <i class="i-ph-check-square-duotone text-2xl"></i>
-                        <span class="menu-text"> Forms </span>
-                        <span class="menu-arrow"></span>
-                    </a>
-
-                    <div class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300">
-                        <ul class="mt-1 space-y-1">
-                            <li class="menu-item">
-                                <a href="{{ route('second', ['forms', 'inputs'])}}"
-                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                                    <i class="menu-dot"></i>
-                                    <span class="menu-text">Inputs</span>
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="{{ route('second', ['forms', 'check-radio'])}}"
-                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                                    <i class="menu-dot"></i>
-                                    <span class="menu-text">Checkbox & Radio</span>
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="{{ route('second', ['forms', 'masks'])}}"
-                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                                    <i class="menu-dot"></i>
-                                    <span class="menu-text">Input Masks</span>
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="{{ route('second', ['forms', 'file-upload'])}}"
-                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                                    <i class="menu-dot"></i>
-                                    <span class="menu-text">File Upload</span>
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="{{ route('second', ['forms', 'editor'])}}"
-                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                                    <i class="menu-dot"></i>
-                                    <span class="menu-text">Editor</span>
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="{{ route('second', ['forms', 'validation'])}}"
-                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                                    <i class="menu-dot"></i>
-                                    <span class="menu-text">Validation</span>
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="{{ route('second', ['forms', 'layout'])}}"
-                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                                    <i class="menu-dot"></i>
-                                    <span class="menu-text">Form Layout</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
-                <li class="menu-item">
-                    <a href="{{ route('any', 'maps-vector')}}"
-                        class="group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                        <i class="i-ph-map-pin-duotone text-2xl"></i>
-                        <span class="menu-text"> Maps </span>
-                    </a>
-                </li>
-
-                <li class="menu-item">
-                    <a href="{{ route('any', 'tables-basic')}}"
-                        class="group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5 hs-accordion-active:bg-default-100/5 hs-accordion-active:text-default-100">
-                        <i class="i-ph-chart-donut-duotone text-2xl"></i>
-                        <span class="menu-text"> Tables </span>
-                    </a>
-                </li>
-
-                <li class="menu-item">
-                    <a href="{{ route('any','charts-apex')}}"
-                        class="group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5 hs-accordion-active:bg-default-100/5 hs-accordion-active:text-default-100">
-                        <i class="i-tabler-chart-donut-2 text-2xl"></i>
-                        <span class="menu-text"> Chart </span>
-                    </a>
-                </li>
-
-                <li class="menu-item">
-                    <a href="{{ route('any', 'icons')}}"
-                        class="group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                        <i class="i-ph-dribbble-logo-duotone text-2xl"></i>
-                        <span class="menu-text"> Icons </span>
-                    </a>
-                </li>
-
-                <li class="menu-item hs-accordion">
-                    <a href="javascript:void(0)"
-                        class="hs-accordion-toggle group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5 hs-accordion-active:bg-default-100/5 hs-accordion-active:text-default-100">
-                        <span class="i-ph-list-duotone text-2xl"></span>
-                        <span class="menu-text"> Level </span>
-                        <span class="menu-arrow"></span>
-                    </a>
-
-                    <div id="sidenavLevel"
-                        class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300">
-                        <ul class="mt-1 space-y-1">
-                            <li class="menu-item">
-                                <a href="javascript: void(0)"
-                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                                    <i class="menu-dot"></i>
-                                    <span class="menu-text">Item 1</span>
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="javascript: void(0)"
-                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
-                                    <i class="menu-dot"></i>
-                                    <span class="menu-text">Item 2</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
-                <li class="menu-item">
-                    <a href="javascript:void(0)"
-                        class="hs-accordion-toggle group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5 hs-accordion-active:bg-default-100/5 hs-accordion-active:text-default-100">
-                        <span class="i-ph-star-duotone text-2xl"></span>
-                        <span class="menu-text"> Badge Items </span>
-                        <span
-                            class="ms-auto inline-flex items-center gap-x-1.5 py-0.5 px-2 rounded-md font-semibold text-xs bg-default-800 text-white">Hot</span>
-                    </a>
-                </li>
             </ul>
         </div>
-
+        
+        <!-- Dark Mode Toggle (Sticky Bottom) -->
+        <div class="p-4 border-t border-slate-800 bg-slate-900">
+            <button id="theme-toggle" class="flex items-center justify-center w-full gap-2 px-4 py-2 text-sm font-medium text-gray-400 bg-slate-800 rounded-lg hover:bg-slate-700 hover:text-white transition">
+                <i class="ri-moon-line dark:hidden"></i>
+                <i class="ri-sun-line hidden dark:block"></i>
+                <span class="dark:hidden">Dark Mode</span>
+                <span class="hidden dark:block">Light Mode</span>
+            </button>
+        </div>
     </div>
 </aside>
-<!-- End Sidebar -->
+
+<script>
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        html.classList.add('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', function() {
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            localStorage.setItem('color-theme', 'light');
+        } else {
+            html.classList.add('dark');
+            localStorage.setItem('color-theme', 'dark');
+        }
+    });
+</script>
